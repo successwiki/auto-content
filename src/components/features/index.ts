@@ -1,0 +1,9 @@
+export { default as HomePage } from './HomePage';
+export { default as AuthPage } from './AuthPage';
+export { default as DashboardPage } from './DashboardPage';
+export { default as BlogGeneratorPage } from './BlogGeneratorPage';
+export { default as SocialGeneratorPage } from './SocialGeneratorPage';
+export { default as EmailGeneratorPage } from './EmailGeneratorPage';
+export { default as ProductGeneratorPage } from './ProductGeneratorPage';
+export { default as HistoryPage } from './HistoryPage';
+export { default as UpgradePage } from './UpgradePage';
