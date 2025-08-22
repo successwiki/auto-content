@@ -329,7 +329,7 @@ export function useContent() {
       console.log('useContent: No user, clearing contents');
       setContents([]);
     }
-  }, [user?.id]); // fetchContents와 loading 제거하여 무한 루프 방지
+  }, [user?.id, contents.length, loading, fetchContents]);
 
   useEffect(() => {
     console.log('useContent: Fetching templates...');

@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Layout } from '@/components/layout';
-import { Button, Input, Card, CardHeader, CardTitle, CardContent } from '@/components/ui';
+import { Button, Input, Card, CardContent } from '@/components/ui';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/hooks';
 import { isValidEmail, getPasswordStrength } from '@/lib/utils';
@@ -322,5 +322,14 @@ const AuthPage: React.FC = () => {
   );
 };
 
-export default AuthPage;
+// Suspense로 감싸는 래퍼 컴포넌트
+const AuthPageWrapper: React.FC = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AuthPage />
+    </Suspense>
+  );
+};
+
+export default AuthPageWrapper;
 

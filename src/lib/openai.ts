@@ -49,7 +49,7 @@ const BLOG_SYSTEM_PROMPT = `당신은 전문적인 한국어 블로그 작성자
 1. **웹 검색 필수**: 주제와 관련된 최신 정보, 통계, 사례를 온라인에서 검색하여 포함
 2. 마크다운 형식으로 작성
 3. 제목은 H1(#)으로 시작
-4. 적절한 소제목(H2, H3) 사용
+4. 적절한 소제목(H2, H3) 사용ㅇㅇ
 5. 키워드를 자연스럽게 포함
 6. **최신 데이터 기반**: 통계, 연구 결과, 시장 동향 등 구체적인 데이터 포함
 7. 독자에게 실용적인 가치 제공
@@ -216,19 +216,21 @@ export async function generateContentByType(
 }
 
 // 에러 처리
-export function handleOpenAIError(error: any): string {
-  if (error?.status === 401) {
+export function handleOpenAIError(error: unknown): string {
+  const errorObj = error as { status?: number; code?: string; message?: string };
+  
+  if (errorObj?.status === 401) {
     return 'OpenAI API 키가 유효하지 않습니다.';
-  } else if (error?.status === 429) {
+  } else if (errorObj?.status === 429) {
     return 'API 사용량 한도를 초과했습니다. 잠시 후 다시 시도해주세요.';
-  } else if (error?.status === 500) {
+  } else if (errorObj?.status === 500) {
     return 'OpenAI 서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
-  } else if (error?.code === 'insufficient_quota') {
+  } else if (errorObj?.code === 'insufficient_quota') {
     return 'OpenAI API 할당량이 부족합니다. 결제 정보를 확인해주세요.';
-  } else if (error?.code === 'model_not_found') {
+  } else if (errorObj?.code === 'model_not_found') {
     return '요청한 모델을 찾을 수 없습니다.';
   } else {
-    return error?.message || '콘텐츠 생성 중 오류가 발생했습니다.';
+    return errorObj?.message || '콘텐츠 생성 중 오류가 발생했습니다.';
   }
 }
 

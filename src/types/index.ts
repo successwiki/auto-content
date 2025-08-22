@@ -27,7 +27,7 @@ export interface ContentTemplate {
 export interface ContentRequest {
   type: ContentType;
   templateId: string;
-  inputs: Record<string, any>;
+  inputs: Record<string, unknown>;
 }
 
 // 생성된 콘텐츠 (Supabase와 호환)
@@ -38,7 +38,7 @@ export interface GeneratedContent {
   template_id: string | null;
   title: string;
   content: string;
-  inputs: Record<string, any>;
+  inputs: Record<string, unknown>;
   created_at: string;
   updated_at: string;
 }

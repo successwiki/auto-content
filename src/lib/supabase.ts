@@ -95,7 +95,7 @@ export type Database = {
           template_id: string | null
           title: string
           content: string
-          inputs: any
+          inputs: Record<string, unknown>
           created_at: string
           updated_at: string
         }
@@ -106,7 +106,7 @@ export type Database = {
           template_id?: string | null
           title: string
           content: string
-          inputs?: any
+          inputs?: Record<string, unknown>
           created_at?: string
           updated_at?: string
         }
@@ -117,7 +117,7 @@ export type Database = {
           template_id?: string | null
           title?: string
           content?: string
-          inputs?: any
+          inputs?: Record<string, unknown>
           created_at?: string
           updated_at?: string
         }
