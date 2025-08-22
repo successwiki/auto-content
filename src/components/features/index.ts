@@ -1,6 +1,7 @@
 export { default as HomePage } from './HomePage';
 export { default as AuthPage } from './AuthPage';
 export { default as DashboardPage } from './DashboardPage';
+export { default as GeneratePage } from './GeneratePage';
 export { default as BlogGeneratorPage } from './BlogGeneratorPage';
 export { default as SocialGeneratorPage } from './SocialGeneratorPage';
 export { default as EmailGeneratorPage } from './EmailGeneratorPage';

@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 
 interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'secondary' | 'success' | 'warning' | 'danger' | 'premium';
+  variant?: 'default' | 'secondary' | 'success' | 'warning' | 'danger' | 'premium' | 'outline';
   size?: 'sm' | 'md';
   children: React.ReactNode;
 }
@@ -23,6 +23,7 @@ const Badge: React.FC<BadgeProps> = ({
     warning: 'bg-yellow-100 text-yellow-800',
     danger: 'bg-red-100 text-red-800',
     premium: 'bg-gradient-to-r from-purple-500 to-pink-500 text-white',
+    outline: 'border border-gray-300 bg-white text-gray-700',
   };
   
   const sizes = {
